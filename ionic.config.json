@@ -1,0 +1,7 @@
+{
+  "name": "Lab2Grupo1",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
