@@ -1,0 +1,75 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-list>
+      <ion-list-header>
+        <ion-label>{{ editando ? 'Editar categoría' : 'Nueva categoría' }}</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-input
+          label="Nombre"
+          labelPlacement="stacked"
+          formControlName="nombreCategoria"
+          placeholder="Ej. Bebidas"
+        ></ion-input>
+      </ion-item>
+      @if (form.controls.nombreCategoria.touched && form.controls.nombreCategoria.invalid) {
+      <ion-note color="danger" class="ion-padding-start">El nombre es obligatorio.</ion-note>
+      }
+
+      <ion-item>
+        <ion-toggle formControlName="activo">Activo</ion-toggle>
+      </ion-item>
+    </ion-list>
+
+    <div class="ion-padding-vertical">
+      <ion-button type="submit" expand="block">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </ion-button>
+      @if (editando) {
+      <ion-button type="button" color="medium" expand="block" (click)="limpiar()">
+        <ion-icon slot="start" name="close-outline"></ion-icon>
+        Cancelar
+      </ion-button>
+      }
+    </div>
+  </form>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Listado</ion-label>
+      <ion-button (click)="listar()">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-list-header>
+
+    @for (c of categorias; track c.categoriaId) {
+    <ion-item>
+      <ion-label>
+        <h2>{{ c.nombreCategoria }}</h2>
+        <p>ID: {{ c.categoriaId }} — {{ c.activo ? 'Activo' : 'Inactivo' }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" (click)="editar(c)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarEliminar(c)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+    } @empty {
+    <ion-item>
+      <ion-label>No hay categorías registradas.</ion-label>
+    </ion-item>
+    }
+  </ion-list>
+</ion-content>

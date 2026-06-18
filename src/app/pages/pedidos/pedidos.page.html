@@ -1,0 +1,87 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Pedidos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="form" (ngSubmit)="guardar()">
+    <ion-list>
+      <ion-list-header>
+        <ion-label>{{ editando ? 'Editar pedido' : 'Nuevo pedido' }}</ion-label>
+      </ion-list-header>
+
+      <ion-item>
+        <ion-select label="Cliente" labelPlacement="stacked" formControlName="clienteId" placeholder="Seleccione">
+          @for (c of clientes; track c.clienteId) {
+          <ion-select-option [value]="c.clienteId">{{ c.nombre }}</ion-select-option>
+          }
+        </ion-select>
+      </ion-item>
+      @if (form.controls.clienteId.touched && form.controls.clienteId.invalid) {
+      <ion-note color="danger" class="ion-padding-start">Seleccione un cliente.</ion-note>
+      }
+
+      <ion-item>
+        <ion-input type="date" label="Fecha" labelPlacement="stacked" formControlName="fechaPedido"></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-select label="Moneda" labelPlacement="stacked" formControlName="moneda">
+          <ion-select-option value="CRC">CRC</ion-select-option>
+          <ion-select-option value="USD">USD</ion-select-option>
+          <ion-select-option value="EUR">EUR</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item>
+        <ion-input type="number" label="Total" labelPlacement="stacked" formControlName="total"></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <div class="ion-padding-vertical">
+      <ion-button type="submit" expand="block">
+        <ion-icon slot="start" name="save-outline"></ion-icon>
+        {{ editando ? 'Actualizar' : 'Guardar' }}
+      </ion-button>
+      @if (editando) {
+      <ion-button type="button" color="medium" expand="block" (click)="limpiar()">
+        <ion-icon slot="start" name="close-outline"></ion-icon>
+        Cancelar
+      </ion-button>
+      }
+    </div>
+  </form>
+
+  <ion-list>
+    <ion-list-header>
+      <ion-label>Listado</ion-label>
+      <ion-button (click)="listar()">
+        <ion-icon slot="icon-only" name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-list-header>
+
+    @for (p of pedidos; track p.pedidoId) {
+    <ion-item>
+      <ion-label>
+        <h2>Pedido #{{ p.pedidoId }}</h2>
+        <p>{{ nombreCliente(p.clienteId) }} — {{ p.fechaPedido | date:'dd/MM/yyyy' }}</p>
+        <p>{{ p.moneda }} {{ p.total }}</p>
+      </ion-label>
+      <ion-button slot="end" fill="clear" (click)="editar(p)">
+        <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+      </ion-button>
+      <ion-button slot="end" fill="clear" color="danger" (click)="confirmarEliminar(p)">
+        <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+      </ion-button>
+    </ion-item>
+    } @empty {
+    <ion-item>
+      <ion-label>No hay pedidos registrados.</ion-label>
+    </ion-item>
+    }
+  </ion-list>
+</ion-content>

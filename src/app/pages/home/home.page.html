@@ -1,0 +1,16 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Lab2Grupo1 - Menú</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-list>
+    @for (op of opciones; track op.ruta) {
+    <ion-item button [routerLink]="op.ruta" detail="true">
+      <ion-icon slot="start" [name]="op.icono"></ion-icon>
+      <ion-label>{{ op.titulo }}</ion-label>
+    </ion-item>
+    }
+  </ion-list>
+</ion-content>
