@@ -1,5 +1,9 @@
 /* To learn more about this file see: https://angular.io/config/tsconfig. */
+
 {
+  "strictPropertyInitialization": false,
+// permite que no necesariamente se debe
+"strictNullChecks": false,
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "outDir": "./out-tsc/app",
@@ -13,3 +17,4 @@
     "src/**/*.d.ts"
   ]
 }
+
